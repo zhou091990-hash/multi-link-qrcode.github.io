@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>选择访问链接</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, sans-serif;
+    }
+    body {
+      background: #f5f7fa;
+      padding: 30px 20px;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 32px;
+      color: #111827;
+      font-size: 22px;
+    }
+    .link-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #2563eb;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: 0.2s;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+    }
+    .link-btn:hover {
+      background: #1d4ed8;
+    }
+    .empty {
+      text-align: center;
+      color: #6b7280;
+      margin-top: 40px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>请选择要访问的页面</h1>
+    <div id="linkBox"></div>
+  </div>
+
+<script>
+  const data = JSON.parse(localStorage.getItem('multiLinkData')) || [];
+  const box = document.getElementById('linkBox');
+  if(data.length === 0) {
+    box.innerHTML = '<div class="empty">暂无链接，请前往生成页面添加链接</div>';
+  } else {
+    data.forEach(item => {
+      const a = document.createElement('a');
+      a.className = 'link-btn';
+      a.href = item.url;
+      a.target = '_blank';
+      a.innerText = item.name;
+      box.appendChild(a);
+    })
+  }
+</script>
+</body>
+</html>
